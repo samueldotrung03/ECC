@@ -32,8 +32,8 @@ The Feature Implementation Workflow describes the development pipeline: research
    - Address CRITICAL and HIGH issues
    - Fix MEDIUM issues when possible
 
-4. **Commit & Push**
-   - Detailed commit messages
+4. **Commit & Push** _(only when the user asks)_
+   - One short line per message; add a body only when the project asks for it
    - Follow conventional commits format
    - See [git-workflow.md](./git-workflow.md) for commit message format and PR process
 

@@ -11,6 +11,33 @@ argument-hint: "[pr-number | pr-url | blank for local review]"
 
 ---
 
+## Owner Preferences
+
+The owner's own rules, completed with a few general ones. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+- **Report only.** Change no project file (the review file of PR mode is the one exception, and only when the user asks for a file), commit nothing and install nothing. The agent that holds the task fixes confirmed findings afterwards.
+- **Do not publish.** Never comment, approve, request changes or merge on GitHub unless the owner asked for exactly that.
+- **Stay on this task's changes.** List problems that were there before separately, unfixed.
+- **Read what is needed:** the changed files, their callers and what they call, not the whole project.
+- **Each finding** has file and line, what happens, what should happen and how to reproduce it, in plain words. Zero findings is a valid result.
+- **Not checked** is its own list. A check that could not run never counts as passed.
+- **Throwaway data:** before running tests or the app, confirm that they open a test data folder and never real data.
+- **Four lists in every report:** findings, problems from before, passed, not checked. Use them with the report formats below.
+
+Look for these first; they came back most often:
+
+1. **The request:** each item asked for is done, and nothing was added without being asked.
+2. **Settings that do not take effect:** follow the setting to the code that uses it. Switching A to B to A works, also for running work and after a restart. Saving changes only what the person changed.
+3. **Numbers with the wrong meaning:** say in one sentence what each changed number counts and for which dates. Try no data and midnight. History that is closed is not rewritten.
+4. **Features out of step:** one action has the same result on every screen, undo restores everything it changed, and wording and documents match the new logic.
+5. **The same fault elsewhere:** when a bug is fixed in one place, search for its twin. A twin counts as a finding even in unchanged code.
+6. **Left behind:** unused code and files, debug lines, extra blank lines, stray test programs.
+7. **More than needed:** the simplest form that does the job.
+8. **UI code:** vendored component files are unchanged, page-wide styles do not override them, and colours and times come from tokens.
+9. **Tests** use the same names, paths and folders as the real app, and fail when the change is taken out.
+
+---
+
 ## Mode Selection
 
 If `$ARGUMENTS` contains a PR number, PR URL, or `--pr`:
@@ -66,7 +93,10 @@ Generate report with:
 - Severity: CRITICAL, HIGH, MEDIUM, LOW
 - File location and line numbers
 - Issue description
+- How to reproduce it
 - Suggested fix
+
+Then list problems from before this change, what passed, and what was not checked.
 
 Block commit if CRITICAL or HIGH issues found.
 Never approve code with security vulnerabilities.
@@ -75,7 +105,7 @@ Never approve code with security vulnerabilities.
 
 ## PR Review Mode
 
-Comprehensive GitHub PR review — fetches diff, reads full files, runs validation, posts review.
+Comprehensive GitHub PR review — fetches diff, reads full files, runs validation, and posts the review only when asked.
 
 ### Phase 1 — FETCH
 
@@ -184,11 +214,11 @@ Form recommendation based on findings:
 Special cases:
 - Draft PR → Always use **COMMENT** (not approve/block)
 - Only docs/config changes → Lighter review, focus on correctness
-- Explicit `--approve` or `--request-changes` flag → Override decision (but still report all findings)
+- Explicit `--approve` or `--request-changes` flag → Override decision (but still report all findings). The flag does not post anything; see Phase 7
 
 ### Phase 6 — REPORT
 
-Create review artifact at `.claude/reviews/pr-<NUMBER>-review.md` unless the repo already uses legacy `.claude/PRPs/reviews/` for this workstream:
+Show the review in the reply. Only when the user asks for a file, create it at `.claude/reviews/pr-<NUMBER>-review.md` unless the repo already uses legacy `.claude/PRPs/reviews/` for this workstream:
 
 ```markdown
 # PR Review: #<NUMBER> — <TITLE>
@@ -224,13 +254,24 @@ Create review artifact at `.claude/reviews/pr-<NUMBER>-review.md` unless the rep
 | Tests | Pass / Fail / Skipped |
 | Build | Pass / Fail / Skipped |
 
+## Problems From Before
+<unfixed, or "None">
+
+## Passed
+<what was checked and is fine>
+
+## Not Checked
+<what and why, or "None">
+
 ## Files Reviewed
 <list of files with change type: Added/Modified/Deleted>
 ```
 
-### Phase 7 — PUBLISH
+### Phase 7 — PUBLISH (only when asked)
 
-Post the review to GitHub:
+Skip this phase unless the user asked in this request to post the review to GitHub. Otherwise show the review in the reply and offer to post it.
+
+When asked, post the review to GitHub:
 
 ```bash
 # If APPROVE
@@ -273,8 +314,8 @@ Issues: <critical_count> critical, <high_count> high, <medium_count> medium, <lo
 Validation: <pass_count>/<total_count> checks passed
 
 Artifacts:
-  Review: .claude/reviews/pr-<NUMBER>-review.md
-  GitHub: <PR URL>
+  Review: .claude/reviews/pr-<NUMBER>-review.md (or "not saved")
+  GitHub: <PR URL, or "not posted">
 
 Next steps:
   - <contextual suggestions based on decision>

@@ -37,6 +37,19 @@ Do not use this skill as the primary source for:
 - backend architecture, API design, or database layering
 - domain-specific framework guidance when a narrower ECC skill already exists
 
+## Owner Preferences
+
+The owner's own rules, completed with a few general ones. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+- **Change only what was asked.** Named exclusions hold for the whole task, and a question gets an answer, not a change.
+- **Build the simplest form that was asked for.** A page to look at does not need a server.
+- **Leave nothing behind:** no unused files, old screens, debug lines, extra blank lines or stray test programs.
+- **Write the meaning of each number in one sentence** before coding it: what counts, what does not, which dates.
+- **A setting that can be entered can also be chosen**, wins over defaults, reaches running work and works in both directions.
+- **One action has one result everywhere**, and undo restores all of it.
+- **"Done" describes what the user opens.** Rebuild and restart it, or say that the change is only in the code.
+- **Commit, push or merge only when asked.** Then use one short line, and stage only this task's files.
+
 ## Code Quality Principles
 
 ### 1. Readability First

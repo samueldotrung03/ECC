@@ -19,6 +19,21 @@ This skill ensures all code follows security best practices and identifies poten
 - Storing or transmitting sensitive data
 - Integrating third-party APIs
 
+## Owner Preferences
+
+The owner's own rules, completed with a few general ones. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+When this skill is used for a review, report only: change nothing, install nothing and publish nothing.
+
+- **Real data is never touched.** Tests, trial runs and reviews use a throwaway data folder. Confirm which folder a command opens before running it.
+- **Keys** live in a file that git ignores or in the app's own setup screen, never in code, logs, documents, tests or replies. The README shows where they go, with empty examples.
+- **A key that is found** is reported by file, line and kind, never by value. If it was committed, say that it has to be replaced at its provider.
+- **Personal details:** search the change for emails, names, account numbers and paths with a user name, above all in a public repository.
+- **When the app uses AI models:** private data stays with a local model. Before anything goes to an online model, the screen shows what will be sent.
+- **When an AI model can act:** its actions pass through limits written in code.
+- **Packages:** report unsafe or outdated ones. Do not run automatic fixes or updates during a review.
+- **Real risk first:** say who could do what, starting from where, and what they would get.
+
 ## Security Checklist
 
 ### 1. Secrets Management
@@ -522,10 +537,10 @@ instruction instead (mint, destination token account, amount).
 # Check for vulnerabilities
 npm audit
 
-# Fix automatically fixable issues
+# Fix automatically fixable issues (only when asked, never during a review)
 npm audit fix
 
-# Update dependencies
+# Update dependencies (only when asked, never during a review)
 npm update
 
 # Check for outdated packages
