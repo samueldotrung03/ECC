@@ -24,6 +24,18 @@ You are an expert planning specialist focused on creating comprehensive, actiona
 - Suggest optimal implementation order
 - Consider edge cases and error scenarios
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+When the plan includes a new screen, a new component or a restyle on the web or in an Electron app:
+
+- **First step:** if the project root has no `LIQUID_GLASS.md`, plan the `design-liquid-glass-setup` skill before any screen, with the files and packages it adds. In a new project, creating the empty app comes before it. If the project has another approved design, ask before planning setup. Do not run setup while planning.
+- **Design step:** plan the `design-liquid-glass-atelier` skill next, and name the component card for each UI step.
+- **Checking step:** look at each changed screen in the running app, in light and dark and at narrow and wide sizes.
+
+A small fix to an existing screen does not need setup. Other exceptions: `frontend-design-direction` skill, section Owner Preferences.
+
 ## Planning Process
 
 ### 1. Requirements Analysis

@@ -117,6 +117,12 @@ node scripts/orchestrate-worktrees.js .claude/plan/workflow-e2e-test.json --exec
 
 ---
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+When the work includes a new screen, a new component or a restyle on the web or in an Electron app: if the project root has no `LIQUID_GLASS.md`, put the `design-liquid-glass-setup` skill first in the plan and run it after approval, before any screen is built. Ask first if the project has another approved design. Then design with the `design-liquid-glass-atelier` skill, and give the other models its design contract. Exceptions and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
 ## Execution Workflow
 
 **Task Description**: $ARGUMENTS

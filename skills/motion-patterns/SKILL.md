@@ -23,6 +23,16 @@ Do not define new duration or easing values here — import them.
 - Implementing scroll-reveal, scroll-linked progress, or sticky story sections
 - Building expanding cards, accordions, or shared-element transitions
 
+## Owner Preferences
+
+The owner's own order for a new screen, a new component or a restyle on the web or in an Electron app. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+1. **Set up first.** Look for `LIQUID_GLASS.md` in the project root. If it is missing, run the `design-liquid-glass-setup` skill before any design work. Ask first if the project has another approved design. If `LIQUID_GLASS.md` is there, setup is done: repair only what is missing.
+2. **Then design** with the `design-liquid-glass-atelier` skill. For each component, open its card in that skill's component guide before building it.
+3. **Then use this skill** only for motion the atelier skill asks for. The kit's controls keep their own motion: do not wrap them in another animation. Use the project's motion tokens when setup added them, and watch each motion in the running app.
+
+Exceptions, native apps and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
 ## Outputs
 
 This skill produces:

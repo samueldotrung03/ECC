@@ -73,6 +73,24 @@ Each phase delegates — it does not do the work inline.
 - **6. Commit** — conventional commits (`feat:` / `fix:` / `refactor:` / …), one
   per logical chunk. → **GATE 2.**
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+**When the work includes a new screen, a new component or a restyle** on the web or in an Electron app:
+
+- **Phase 2, Plan:** if the project root has no `LIQUID_GLASS.md`, the first task is to run the `design-liquid-glass-setup` skill. List the files and packages it adds, so that Gate 1 approves them too. Ask first if the project has another approved design. Then add the design contract from the `design-liquid-glass-atelier` skill, and name the component card for each UI task. Only write the contract in this phase: setup runs after Gate 1.
+- **Phase 3 or start of 4:** in a new project, create the empty app first, then run setup, then build screens. No screen is built before setup is done.
+- **Phase 4, Implement:** follow the atelier skill and the named cards. The `tdd-guide` agent cannot start skills, so give it the design contract and the paths of the cards.
+- **Phase 5, Review:** look at each changed screen in the running app, in light and dark and at narrow and wide sizes, not only at the code.
+
+The trivial and small tiers skip phase 2. If such a change adds a screen or a component, or restyles one, and setup is missing, it is at least standard. A small fix to an existing screen does not need setup. Other exceptions: `frontend-design-direction` skill, section Owner Preferences.
+
+**For every operation:**
+
+- **Before Gate 2**, run the `after-task-check` skill if it is installed. A phase 5 review of the same final changes counts as that check. Run each check that is still missing.
+- **Gate 2 covers the commit only.** Push, merge or open a pull request only when the user asks. Keep commit messages to one short line.
+
 ## The two gates
 
 This family is **gated, not autonomous**:
@@ -118,4 +136,5 @@ The pipeline carries no hidden state — the planning docs *are* the handoff:
 - Gate 1 (plan) and Gate 2 (commit) were both honored
 - `security-reviewer` ran iff a security trigger was touched
 - commits are conventional and scoped to one logical change
+- UI work: setup was done before the first screen, and the result was looked at in the running app
 - new / changed behavior has tests; coverage ≥ 80% per `rules/common/testing.md`

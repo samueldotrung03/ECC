@@ -18,6 +18,16 @@ Invoke this skill:
 - When you want to ensure quality gates pass
 - After refactoring
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+- **After these phases, run the `after-task-check` skill** if it is installed. It checks the request, the screens and the closing message, and starts separate check agents.
+- **Passing tests are not the end.** Open the app the user opens and use the changed part. If the change is only in the code, say so.
+- **Screens:** look at each changed screen in light and dark and at narrow and wide sizes, and watch each changed motion.
+- **Throwaway data:** confirm which data folder the app opens before starting it.
+- **Not checked** is its own list in the report. A check that could not run never counts as passed.
+
 ## Verification Phases
 
 Review the repository's check definitions and use its installed, pinned toolchain. Select commands for the affected project and use the host's native shell. Review changed or unfamiliar scripts before running them. If a required command is missing, report the prerequisite and use the repository's pinned setup only when installation is in scope.

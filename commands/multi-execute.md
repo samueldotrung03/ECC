@@ -108,6 +108,12 @@ TaskOutput({ task_id: "<task_id>", block: true, timeout: 600000 })
 
 ---
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+When the work includes a new screen, a new component or a restyle on the web or in an Electron app: if the project root has no `LIQUID_GLASS.md`, run the `design-liquid-glass-setup` skill before any screen is built, even when the plan forgot it. Ask first if the project has another approved design. Then design with the `design-liquid-glass-atelier` skill, and give the other models its design contract. Exceptions and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
 ## Execution Workflow
 
 **Execute Task**: $ARGUMENTS

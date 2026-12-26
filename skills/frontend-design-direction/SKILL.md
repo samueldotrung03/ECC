@@ -27,6 +27,46 @@ of the useful local guidance from #1659.
 - The current UI works but reads as flat, generic, templated, or mismatched to
   the audience.
 
+## Owner Preferences
+
+The owner's own rules, completed with a few general ones. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+### Order: set up, then design
+
+For a new screen, a new component or a restyle on the web or in an Electron app:
+
+1. **Set up first.** Look for `LIQUID_GLASS.md` in the project root. If it is missing, run the `design-liquid-glass-setup` skill before any design work. Ask first if the project has another approved design. If `LIQUID_GLASS.md` is there, setup is done: repair only what is missing.
+2. **Then design** with the `design-liquid-glass-atelier` skill. For each component, open its card in that skill's component guide before building it.
+3. **Then use this skill** and the other ECC design skills for what those two do not cover.
+4. **Check the result** in the running app with the list below, then with the `after-task-check` skill.
+
+When the order changes:
+
+- **New project:** create the empty app first, because setup copies files into it. Use React 19, Vite, Tailwind v4 and the `@/` alias unless the user chose something else.
+- **Planning or reviewing only:** do not run setup. Name it as the first step of the plan, with the files and packages it adds.
+- **Small fix to an existing screen** (a text, a bug) in a project that is not set up: keep the design it has and do not run setup.
+- **The project has another approved design:** ask before setting up this one.
+- **Native Apple app in Swift:** setup does not apply. Use the `liquid-glass-design` skill for Apple's code, and `design-liquid-glass-atelier` only for hierarchy, wording and motion choices.
+- **An agent that cannot start skills:** the agent that starts it runs setup first, then passes on the design contract and the paths of the component cards.
+- **One of these skills is not installed:** say so, follow the list below, and do not install a replacement unasked.
+
+### What the owner corrects most
+
+1. **Motion:** a selection slides to its new place, and the same kind of control moves the same way everywhere. Watch each changed motion in the running app. Respect Reduce Motion.
+2. **Alignment:** every label shows in full in each state. Controls in one row share a height and a centre line. Focus rings follow the whole field, and scroll areas do not cut off glass edges or shadows.
+3. **Glass and colour:** glass is see-through with a bright top edge, never flat white or black. Reading areas stay mostly solid. Dark mode is designed, not inverted. Colours come from the logo and the tokens.
+4. **Charts:** bars are solid at the bottom and fade to almost clear at the top. In dark mode the bars are light.
+5. **Controls:** a value people may want to change is a real control from the kit. Small choices open next to their control without moving the page. Cancel and Escape always work, and the option that resets a filter stays visible.
+6. **Less text:** no taglines, subtitles, captions or lines that repeat what the screen shows. Titles have no full stop at the end.
+7. **The whole app:** a design change covers every screen, dialog, menu and empty state, in light and dark. A fault found once is searched for everywhere.
+8. **Space:** content uses the window it has. Look at about 390, 640, 830, 1024 and 1280 px and full screen.
+9. **Clicks:** a click opens the place where the person can act. Things that look alike behave alike.
+10. **States:** empty, loading, done, failed and offline each say what is happening, and failures say what to do next.
+11. **Calm and order:** the page name or the main number is the largest thing. Details open on click.
+12. **Artwork:** offer clearly different options first. When the user names a reference, use it. Apply the chosen artwork everywhere.
+
+Show a picture of a new main screen, light and dark, before building the rest when the user asked to approve the design. Write what was not watched or measured under "Not checked".
+
 ## Design Direction
 
 Before coding, choose a specific direction:

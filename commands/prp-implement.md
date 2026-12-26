@@ -15,6 +15,17 @@ Execute a plan file step-by-step with continuous validation. Every change is ver
 
 ---
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+- **Before the first task that adds or restyles a screen** on the web or in an Electron app: if the project root has no `LIQUID_GLASS.md`, run the `design-liquid-glass-setup` skill, even when the plan forgot it, and record that as a deviation. In a new project, create the empty app first. Then follow the `design-liquid-glass-atelier` skill and the card of each component.
+- **Ask before setup** when the project has another approved design. A small fix to an existing screen does not need setup. Other exceptions: `frontend-design-direction` skill, section Owner Preferences.
+- **Before the report**, run the `after-task-check` skill if it is installed.
+- Commit, push or merge only when the user asks.
+
+---
+
 ## Phase 0 — DETECT
 
 ### Package Manager Detection

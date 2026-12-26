@@ -46,6 +46,8 @@ Every meaningful frontend surface should demonstrate at least four of these:
 
 ## Before Writing Frontend Code
 
+Owner's order for a new screen, a new component or a restyle: if the project root has no `LIQUID_GLASS.md`, run the `design-liquid-glass-setup` skill first. Ask first if the project has another approved design. Then design with `design-liquid-glass-atelier`. Its design contract wins over the lists in this file. Exceptions: `frontend-design-direction` skill, section Owner Preferences.
+
 1. Pick a specific style direction. Avoid vague defaults like "clean minimal".
 2. Define a palette intentionally.
 3. Choose typography deliberately.

@@ -39,6 +39,16 @@ Do NOT use for: plan or document review (`/plan-canvas`), running the real
 app, remote URLs, or components you cannot render as plain HTML/CSS/JS in one
 file. The canvas serves local files only.
 
+## Owner Preferences
+
+The owner's own order for a new screen, a new component or a restyle on the web or in an Electron app. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+1. **Set up before the real build.** Look for `LIQUID_GLASS.md` in the project root. If it is missing, run the `design-liquid-glass-setup` skill before building the approved design in the app. Ask first if the project has another approved design. If `LIQUID_GLASS.md` is there, setup is done: repair only what is missing.
+2. **Then design** with the `design-liquid-glass-atelier` skill. For each component, open its card in that skill's component guide before building it.
+3. **A mockup alone does not need setup.** Use the project's tokens, or the tokens listed in the setup skill when there are none, and name setup as the step before the real build. The kit cannot run in a plain HTML file, so glass in the mockup is a CSS stand-in: say so, and use the kit's real component when you build it. Show light and dark.
+
+Exceptions, native apps and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
 ## How It Works
 
 Invoke the CLI as `ecc-ui-canvas` (bin from the `ecc-universal` package, on

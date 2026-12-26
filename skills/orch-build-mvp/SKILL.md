@@ -39,6 +39,12 @@ engine in [`orch-pipeline`](../orch-pipeline/SKILL.md).
    scaffold and each slice as separate `feat:` commits.
 4. Add `security-reviewer` for any slice touching a security trigger.
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+For an app with screens on the web or in Electron, phase 3 has this order: create the empty app, run the `design-liquid-glass-setup` skill, then design the first screen with the `design-liquid-glass-atelier` skill. Ask before setup if the project has another approved design. Write its design contract and the paths of the component cards into `gan-harness/spec.md` before starting the build loop. Build only the smallest version that works. Details: `orch-pipeline` skill, section Owner Preferences.
+
 ## Example
 
 ```

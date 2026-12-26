@@ -15,6 +15,14 @@ Patterns for implementing Apple's Liquid Glass — a dynamic material that blurs
 - Applying Liquid Glass effects to widgets
 - Migrating existing blur/material effects to the new Liquid Glass API
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+- **This skill is for native Apple apps in Swift only.** For a website or an Electron app, use `design-liquid-glass-setup` first and then `design-liquid-glass-atelier`.
+- In a native app, take the code from this skill and use `design-liquid-glass-atelier` only for hierarchy, wording and motion choices. Its setup does not apply.
+- Check the work against Apple's current guidelines, dark mode included, before saying that it follows them.
+
 ## Core Pattern — SwiftUI
 
 ### Basic Glass Effect

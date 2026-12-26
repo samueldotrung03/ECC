@@ -16,6 +16,12 @@ Batch-convert UI design screenshots into Vue 3 Composition API component code.
 - The user wants a first pass of page components, shared components, and router wiring.
 - The user specifies Vant, Element Plus, or Ant Design Vue as the component library.
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+The screenshots are an approved design, so follow them and do not run setup unasked. When the user wants the liquid glass style instead, run the `design-liquid-glass-setup` skill first, then design with `design-liquid-glass-atelier`. In Vue that is its CSS path. Details: `frontend-design-direction` skill, section Owner Preferences.
+
 ## When Not to Use
 
 - The user has only one screenshot and wants a bespoke component.

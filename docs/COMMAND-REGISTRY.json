@@ -274,7 +274,7 @@
     {
       "command": "gan-design",
       "description": "Run a generator/evaluator design loop for frontend or visual work with bounded iterations and scoring.",
-      "type": "planning",
+      "type": "testing",
       "primaryAgents": [],
       "allAgents": [],
       "skills": [],
@@ -1086,10 +1086,10 @@
       "build": 2,
       "general": 8,
       "orchestration": 12,
-      "planning": 2,
+      "planning": 1,
       "refactoring": 1,
       "review": 13,
-      "testing": 61
+      "testing": 62
     },
     "topAgents": [
       {

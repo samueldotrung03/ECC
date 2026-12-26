@@ -15,6 +15,16 @@ metadata:
 - When the UI looks "off" but you can't pinpoint why
 - Reviewing PRs that touch styling
 
+## Owner Preferences
+
+The owner's own order for a new screen, a new component or a restyle on the web or in an Electron app. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+1. **Set up first.** Look for `LIQUID_GLASS.md` in the project root. If it is missing, run the `design-liquid-glass-setup` skill before any design work. Ask first if the project has another approved design. If `LIQUID_GLASS.md` is there, setup is done: repair only what is missing.
+2. **Then design** with the `design-liquid-glass-atelier` skill. For each component, open its card in that skill's component guide before building it.
+3. **Then use this skill.** In Mode 1, start from the tokens that setup added, and add to them instead of making a second set. In Mode 3, glass used as the atelier skill describes is not slop. Glass inside glass and large frosted boxes still are.
+
+Exceptions, native apps and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
 ## How It Works
 
 ### Mode 1: Generate Design System

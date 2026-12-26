@@ -87,6 +87,21 @@ EOF",
 
 ---
 
+## Owner Preferences
+
+The owner's own rules. Where they differ from the rest of this file, they win. The project's rules and the user's latest message win over both.
+
+For a new screen, a new component or a restyle on the web or in an Electron app:
+
+- **End of phase 1:** check the project root for `LIQUID_GLASS.md`. If it is missing, ask first if the project has another approved design. Otherwise the plan in phase 3 starts with the `design-liquid-glass-setup` skill, and phase 4 runs it before any screen is built.
+- **Phases 2 and 3:** load the `design-liquid-glass-atelier` skill and give the other models its design contract. Their ideas stay inside it. Only write the contract in these phases: setup runs after the plan is approved.
+- **Phase 4:** open the card of each component before building it.
+- **Phase 6:** look at the result in the running app, in light and dark and at narrow and wide sizes. Then run the `after-task-check` skill if it is installed.
+
+Exceptions and the full list of rules: `frontend-design-direction` skill, section Owner Preferences.
+
+---
+
 ## Core Workflow
 
 ### Phase 0: Prompt Enhancement (Optional)
